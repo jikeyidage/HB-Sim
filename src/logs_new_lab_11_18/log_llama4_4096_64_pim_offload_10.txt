@@ -1,0 +1,485 @@
+========== Simulation Settings ==========
+Model            : llama4
+Sequence length  : 4096
+Requests         : 64
+Warmup iteration : 0
+Hardware         : pim
+sparse_enable    : True
+scheduling_interval: 64
+scheduling_enable  : True
+act_frequency      : 10.0
+offloading_enable  : True
+==========================================
+
+hardware_setup_start
+offloading_ratio: 0, kv_cache_mem: 864.0GB, model_mem: 748.7833499908447GB, gpu_mem: 16384.0GB
+hardware_setup_end
+moe_activation_stat: 28
+start simulation
+iteration 0
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+iteration 1, iteration_energy: 25.021218281226272, iteration_mem_energy: 16.86728179974144, iteration_latency: 0.0055631971437231685
+iteration 1
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+iteration 2, iteration_energy: 25.029605861621793, iteration_mem_energy: 16.86728179974144, iteration_latency: 0.0055789771437231685
+iteration 2
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+iteration 3, iteration_energy: 25.029605861621793, iteration_mem_energy: 16.86728179974144, iteration_latency: 0.0055789771437231685
+iteration 3
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+iteration 4, iteration_energy: 25.029605861621793, iteration_mem_energy: 16.86728179974144, iteration_latency: 0.0055789771437231685
+iteration 4
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+iteration 5, iteration_energy: 25.029605861621793, iteration_mem_energy: 16.86728179974144, iteration_latency: 0.0055789771437231685
+iteration 5
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+iteration 6, iteration_energy: 25.029605861621793, iteration_mem_energy: 16.86728179974144, iteration_latency: 0.0055789771437231685
+iteration 6
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+iteration 7, iteration_energy: 25.029605861621793, iteration_mem_energy: 16.86728179974144, iteration_latency: 0.0055789771437231685
+iteration 7
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+iteration 8, iteration_energy: 25.029605861621793, iteration_mem_energy: 16.86728179974144, iteration_latency: 0.0055789771437231685
+iteration 8
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+missing_clusters_counts: 27904, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6242265701293945e-05, pim_energy: 0.0J, gpu_energy: 0.08223833260031999J, total_energy: 0.16447666520063997J
+iteration 9, iteration_energy: 25.029605861621793, iteration_mem_energy: 16.86728179974144, iteration_latency: 0.0055789771437231685
+iteration 9
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+iteration 10, iteration_energy: 25.04807030980611, iteration_mem_energy: 16.87492793204736, iteration_latency: 0.00558258834700624
+iteration 10
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+iteration 11, iteration_energy: 25.04807030980611, iteration_mem_energy: 16.87492793204736, iteration_latency: 0.00558258834700624
+iteration 11
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+iteration 12, iteration_energy: 25.04807030980611, iteration_mem_energy: 16.87492793204736, iteration_latency: 0.00558258834700624
+iteration 12
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+iteration 13, iteration_energy: 25.04807030980611, iteration_mem_energy: 16.87492793204736, iteration_latency: 0.00558258834700624
+iteration 13
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+iteration 14, iteration_energy: 25.04807030980611, iteration_mem_energy: 16.87492793204736, iteration_latency: 0.00558258834700624
+iteration 14
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+iteration 15, iteration_energy: 25.04807030980611, iteration_mem_energy: 16.87492793204736, iteration_latency: 0.00558258834700624
+iteration 15
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+iteration 16, iteration_energy: 25.04807030980611, iteration_mem_energy: 16.87492793204736, iteration_latency: 0.00558258834700624
+iteration 16
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+iteration 17, iteration_energy: 25.04807030980611, iteration_mem_energy: 16.87492793204736, iteration_latency: 0.00558258834700624
+iteration 17
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+iteration 18, iteration_energy: 25.04807030980611, iteration_mem_energy: 16.87492793204736, iteration_latency: 0.00558258834700624
+iteration 18
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+missing_clusters_counts: 27968, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6279518604278564e-05, pim_energy: 0.0J, gpu_energy: 0.08242688344063996J, total_energy: 0.16485376688127992J
+iteration 19, iteration_energy: 25.04807030980611, iteration_mem_energy: 16.87492793204736, iteration_latency: 0.00558258834700624
+iteration 19
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+iteration 20, iteration_energy: 25.066534757990443, iteration_mem_energy: 16.882574064353282, iteration_latency: 0.0055861995502893115
+iteration 20
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+iteration 21, iteration_energy: 25.066534757990443, iteration_mem_energy: 16.882574064353282, iteration_latency: 0.0055861995502893115
+iteration 21
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+iteration 22, iteration_energy: 25.066534757990443, iteration_mem_energy: 16.882574064353282, iteration_latency: 0.0055861995502893115
+iteration 22
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+iteration 23, iteration_energy: 25.066534757990443, iteration_mem_energy: 16.882574064353282, iteration_latency: 0.0055861995502893115
+iteration 23
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+iteration 24, iteration_energy: 25.066534757990443, iteration_mem_energy: 16.882574064353282, iteration_latency: 0.0055861995502893115
+iteration 24
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+iteration 25, iteration_energy: 25.066534757990443, iteration_mem_energy: 16.882574064353282, iteration_latency: 0.0055861995502893115
+iteration 25
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+iteration 26, iteration_energy: 25.066534757990443, iteration_mem_energy: 16.882574064353282, iteration_latency: 0.0055861995502893115
+iteration 26
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+iteration 27, iteration_energy: 25.066534757990443, iteration_mem_energy: 16.882574064353282, iteration_latency: 0.0055861995502893115
+iteration 27
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+iteration 28, iteration_energy: 25.066534757990443, iteration_mem_energy: 16.882574064353282, iteration_latency: 0.0055861995502893115
+iteration 28
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+missing_clusters_counts: 28032, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6316771507263184e-05, pim_energy: 0.0J, gpu_energy: 0.0826154342809601J, total_energy: 0.1652308685619202J
+iteration 29, iteration_energy: 25.066534757990443, iteration_mem_energy: 16.882574064353282, iteration_latency: 0.0055861995502893115
+iteration 29
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+iteration 30, iteration_energy: 25.084999206174746, iteration_mem_energy: 16.890220196659207, iteration_latency: 0.005589810753572383
+iteration 30
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+iteration 31, iteration_energy: 25.084999206174746, iteration_mem_energy: 16.890220196659207, iteration_latency: 0.005589810753572383
+iteration 31
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+iteration 32, iteration_energy: 25.084999206174746, iteration_mem_energy: 16.890220196659207, iteration_latency: 0.005589810753572383
+iteration 32
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+iteration 33, iteration_energy: 25.084999206174746, iteration_mem_energy: 16.890220196659207, iteration_latency: 0.005589810753572383
+iteration 33
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+iteration 34, iteration_energy: 25.084999206174746, iteration_mem_energy: 16.890220196659207, iteration_latency: 0.005589810753572383
+iteration 34
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+iteration 35, iteration_energy: 25.084999206174746, iteration_mem_energy: 16.890220196659207, iteration_latency: 0.005589810753572383
+iteration 35
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+iteration 36, iteration_energy: 25.084999206174746, iteration_mem_energy: 16.890220196659207, iteration_latency: 0.005589810753572383
+iteration 36
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+iteration 37, iteration_energy: 25.084999206174746, iteration_mem_energy: 16.890220196659207, iteration_latency: 0.005589810753572383
+iteration 37
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+iteration 38, iteration_energy: 25.084999206174746, iteration_mem_energy: 16.890220196659207, iteration_latency: 0.005589810753572383
+iteration 38
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+missing_clusters_counts: 28096, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6354024410247803e-05, pim_energy: 0.0J, gpu_energy: 0.08280398512127991J, total_energy: 0.16560797024255983J
+iteration 39, iteration_energy: 25.084999206174746, iteration_mem_energy: 16.890220196659207, iteration_latency: 0.005589810753572383
+iteration 39
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+iteration 40, iteration_energy: 25.10346365435908, iteration_mem_energy: 16.897866328965122, iteration_latency: 0.005593421956855455
+iteration 40
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+iteration 41, iteration_energy: 25.10346365435908, iteration_mem_energy: 16.897866328965122, iteration_latency: 0.005593421956855455
+iteration 41
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+iteration 42, iteration_energy: 25.10346365435908, iteration_mem_energy: 16.897866328965122, iteration_latency: 0.005593421956855455
+iteration 42
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+iteration 43, iteration_energy: 25.10346365435908, iteration_mem_energy: 16.897866328965122, iteration_latency: 0.005593421956855455
+iteration 43
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+iteration 44, iteration_energy: 25.10346365435908, iteration_mem_energy: 16.897866328965122, iteration_latency: 0.005593421956855455
+iteration 44
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+iteration 45, iteration_energy: 25.10346365435908, iteration_mem_energy: 16.897866328965122, iteration_latency: 0.005593421956855455
+iteration 45
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+iteration 46, iteration_energy: 25.10346365435908, iteration_mem_energy: 16.897866328965122, iteration_latency: 0.005593421956855455
+iteration 46
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+iteration 47, iteration_energy: 25.10346365435908, iteration_mem_energy: 16.897866328965122, iteration_latency: 0.005593421956855455
+iteration 47
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+iteration 48, iteration_energy: 25.10346365435908, iteration_mem_energy: 16.897866328965122, iteration_latency: 0.005593421956855455
+iteration 48
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+missing_clusters_counts: 28160, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.6391277313232422e-05, pim_energy: 0.0J, gpu_energy: 0.08299253596160006J, total_energy: 0.1659850719232001J
+iteration 49, iteration_energy: 25.10346365435908, iteration_mem_energy: 16.897866328965122, iteration_latency: 0.005593421956855455
+iteration 49
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+iteration 50, iteration_energy: 25.121928102543396, iteration_mem_energy: 16.905512461271044, iteration_latency: 0.005597033160138526
+iteration 50
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+iteration 51, iteration_energy: 25.121928102543396, iteration_mem_energy: 16.905512461271044, iteration_latency: 0.005597033160138526
+iteration 51
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+iteration 52, iteration_energy: 25.121928102543396, iteration_mem_energy: 16.905512461271044, iteration_latency: 0.005597033160138526
+iteration 52
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+iteration 53, iteration_energy: 25.121928102543396, iteration_mem_energy: 16.905512461271044, iteration_latency: 0.005597033160138526
+iteration 53
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+iteration 54, iteration_energy: 25.121928102543396, iteration_mem_energy: 16.905512461271044, iteration_latency: 0.005597033160138526
+iteration 54
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+iteration 55, iteration_energy: 25.121928102543396, iteration_mem_energy: 16.905512461271044, iteration_latency: 0.005597033160138526
+iteration 55
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+iteration 56, iteration_energy: 25.121928102543396, iteration_mem_energy: 16.905512461271044, iteration_latency: 0.005597033160138526
+iteration 56
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+iteration 57, iteration_energy: 25.121928102543396, iteration_mem_energy: 16.905512461271044, iteration_latency: 0.005597033160138526
+iteration 57
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+iteration 58, iteration_energy: 25.121928102543396, iteration_mem_energy: 16.905512461271044, iteration_latency: 0.005597033160138526
+iteration 58
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+missing_clusters_counts: 28224, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.642853021621704e-05, pim_energy: 0.0J, gpu_energy: 0.08318108680192003J, total_energy: 0.16636217360384006J
+iteration 59, iteration_energy: 25.121928102543396, iteration_mem_energy: 16.905512461271044, iteration_latency: 0.005597033160138526
+iteration 59
+missing_clusters_counts: 28288, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.646578311920166e-05, pim_energy: 0.0J, gpu_energy: 0.08336963764223997J, total_energy: 0.16673927528447993J
+missing_clusters_counts: 28288, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.646578311920166e-05, pim_energy: 0.0J, gpu_energy: 0.08336963764223997J, total_energy: 0.16673927528447993J
+iteration 60, iteration_energy: 25.140392550727707, iteration_mem_energy: 16.91315859357696, iteration_latency: 0.005600644363421598
+iteration 60
+missing_clusters_counts: 28288, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.646578311920166e-05, pim_energy: 0.0J, gpu_energy: 0.08336963764223997J, total_energy: 0.16673927528447993J
+missing_clusters_counts: 28288, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.646578311920166e-05, pim_energy: 0.0J, gpu_energy: 0.08336963764223997J, total_energy: 0.16673927528447993J
+iteration 61, iteration_energy: 25.140392550727707, iteration_mem_energy: 16.91315859357696, iteration_latency: 0.005600644363421598
+iteration 61
+missing_clusters_counts: 28288, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.646578311920166e-05, pim_energy: 0.0J, gpu_energy: 0.08336963764223997J, total_energy: 0.16673927528447993J
+missing_clusters_counts: 28288, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.646578311920166e-05, pim_energy: 0.0J, gpu_energy: 0.08336963764223997J, total_energy: 0.16673927528447993J
+iteration 62, iteration_energy: 25.140392550727707, iteration_mem_energy: 16.91315859357696, iteration_latency: 0.005600644363421598
+iteration 62
+missing_clusters_counts: 28288, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.646578311920166e-05, pim_energy: 0.0J, gpu_energy: 0.08336963764223997J, total_energy: 0.16673927528447993J
+missing_clusters_counts: 28288, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.646578311920166e-05, pim_energy: 0.0J, gpu_energy: 0.08336963764223997J, total_energy: 0.16673927528447993J
+iteration 63, iteration_energy: 25.140392550727707, iteration_mem_energy: 16.91315859357696, iteration_latency: 0.005600644363421598
+iteration 63
+missing_clusters_counts: 28288, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.646578311920166e-05, pim_energy: 0.0J, gpu_energy: 0.08336963764223997J, total_energy: 0.16673927528447993J
+missing_clusters_counts: 28288, hit_clusters_counts: 0. hit ratio: 0.0
+sparse_enable: True, pim_execute_time: 0.0, gpu_execute_time: 1.646578311920166e-05, pim_energy: 0.0J, gpu_energy: 0.08336963764223997J, total_energy: 0.16673927528447993J
+iteration 64, iteration_energy: 25.140392550727707, iteration_mem_energy: 16.91315859357696, iteration_latency: 0.005600644363421598
+request_batch: 64, average_utilization: 0.0, total_variance: 0.0
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_promotions: 256
+n_swaps: 64, variance: 15.018608249435099, final_variance: 15.910025337817661
+iteration 64
+missing_clusters_counts: 19024, hit_clusters_counts: 9264. hit ratio: 0.32748868778280543
+sparse_enable: True, pim_execute_time: 3.2875000000000003e-06, gpu_execute_time: 1.107342541217804e-05, pim_energy: 0.0015808623206400147J, gpu_energy: 0.05607690350591999J, total_energy: 0.11531553165312002J
+missing_clusters_counts: 19068, hit_clusters_counts: 9220. hit ratio: 0.32593325791855204
+sparse_enable: True, pim_execute_time: 3.2875000000000003e-06, gpu_execute_time: 1.1099036782979965e-05, pim_energy: 0.0015733539072000113J, gpu_energy: 0.05620653220864J, total_energy: 0.11555977223168001J
+iteration 65, iteration_energy: 22.677914630307868, iteration_mem_energy: 15.844260092313608, iteration_latency: 0.0050842073693458225
+[Scheduling Result] request_count: 64, iteration_latency: 0.0050842073693458225, throughput: 12587.999534770115
+
+========== Simulation Finished ==========
+pim_energy : {'qkv': 23.488074822451185, 'spat_score_context': 514.0714813103303, 'spat_similarity': 9.805081482362871, 'spat_softmax': 10.371126892953603, 'proj': 16.80408733286404, 'comm': 20.04973780992002, 'norm': 3.02488171315201, 'moe': 974.2724850252703, 'ffn': 56.00094647746547, 'scheduling': 0, 'promotion': 0.00208305913856, 'balance': 0.00416611827712, 'sum': 1627.887902866719, 'mem_energy': 1096.7265990908877, 'compute_energy': 264.2447804490493}
+------------------------------------------
+pim_latency: {'qkv': 0.00406801700592041, 'spat_score_context': 0.1015004888176918, 'spat_similarity': 0.018446819999999968, 'spat_softmax': 0.0009962590411305428, 'proj': 0.002905726432800293, 'comm': 0.02962239583333341, 'norm': 2.270098775625229e-05, 'moe': 0.19561895169317722, 'ffn': 0.009591621346771717, 'scheduling': 0, 'promotion': 7.748603820800781e-07, 'balance': 3.814697265625e-06, 'sum': 0.3627729811585832}
+------------------------------------------
+SUMMARY → energy=1627.887902866719, latency=0.3627729811585832
+------------------------------------------
+Scheduling Result → request_count: 64, iteration_latency: 0.0050842073693458225, throughput: 12587.999534770115
+[CSV] 已写入结果到 ./new_csv/result_llama4_4096_64_pim_offload_11_18.csv

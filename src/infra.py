@@ -5,11 +5,13 @@ from src.type import *
 from src.model import *
 from src.spat import *
 from src.stats import *
-from src.evaluate import GPU, PIM, Sparse_PIM
+from src.evaluate import GPU, PIM
 import copy
 import random
 import numpy as np
 import math
+
+global_iteration_latency = 0
 
 # Model={"name":"llama4",
 #         "layers":12,
@@ -90,7 +92,7 @@ class Request_Batch:
 
         return self.request
 
-    def gen_activated_clusters(self, layer_id=1, kv_head_id=0):
+    def gen_activated_clusters(self, layer_id=0, kv_head_id=0):
         activated_clusters = {}
         for request_id in self.request.keys():
             ## 生成当前cluster的概率表，进行不放回抽样
@@ -101,7 +103,7 @@ class Request_Batch:
 class System:
 
     def __init__(self, energy_stats, latency_stats, modelinfos=None, hardware_config=None,request_batch :Request_Batch=None, request_stream:Request_Stream=None, pim_profile_table:PIM_Profile_Table=None, \
-        hbf_track_table:HBF_Track_Table=None, warmup_iteration=1024, scheduling_interval=64, scheduling_enable=False):
+        hbf_track_table:HBF_Track_Table=None, warmup_iteration=1024, scheduling_interval=64, scheduling_enable=False, offloading_enable=False):
         self.energy_stats = energy_stats
         self.latency_stats = latency_stats
         self.hardware_config = hardware_config
@@ -119,7 +121,9 @@ class System:
         self.warmup_iteration = warmup_iteration
         self.scheduling_interval = scheduling_interval
         self.offloading_ratio = 0
-
+        self.scheduling_success = 0
+        self.scheduling_result = None  # 保存 (request_count, iteration_latency, throughput)
+        self.offloading_enable = offloading_enable
     def get_offloading_ratio(self):
         if self.modelinfos["name"] == "llama4":
             # model_mem = 2 *self.modelinfos["n_block"] * (
@@ -133,19 +137,24 @@ class System:
             #     )/2
             model_mem = 2 *402 * 1e9
         else:
-            model_mem = 2 *self.modelinfos["n_block"] * (
-                self.modelinfos["n_experts"] * self.modelinfos["dim"]*self.modelinfos["hdim_moe"]*3 + 
-                self.modelinfos["dim"] * (self.modelinfos["n_kv_head"]*2+self.modelinfos["n_q_head"])*self.modelinfos["dhead"] +
-                self.modelinfos["dim"] * self.modelinfos["dim"] +
-                (self.modelinfos["n_experts"] +1) * self.modelinfos["dim"]*self.modelinfos["hdim"]*3
-                )/2           
+            #model_mem = 2 *self.modelinfos["n_block"] * (
+                #self.modelinfos["n_experts"] * self.modelinfos["dim"]*self.modelinfos["hdim_moe"]*3 + 
+                #self.modelinfos["dim"] * (self.modelinfos["n_kv_head"]*2+self.modelinfos["n_q_head"])*self.modelinfos["dhead"] +
+                #self.modelinfos["dim"] * self.modelinfos["dim"] +
+                #(self.modelinfos["n_experts"] +1) * self.modelinfos["dim"]*self.modelinfos["hdim"]*3
+                #)/2  
+            model_mem = 2 *480 * 1e9         
         kv_cache_mem = 4 * self.modelinfos["n_block"] * self.modelinfos["n_kv_head"] * self.modelinfos["dhead"] * self.modelinfos["cluster_size"] * sum(req["total_cluster"] for req in self.request_batch.request.values())
         gpu_mem = self.hardware_config["GPU"]["MEM_CAPACITY_PER_DEVICE"] * self.hardware_config["n_device"]
+        if self.offloading_enable == False:
+            gpu_mem = gpu_mem * 4
         if (kv_cache_mem + model_mem) < gpu_mem:
             self.offloading_ratio = 0
         else:
             self.offloading_ratio = (kv_cache_mem-(gpu_mem - model_mem)) / kv_cache_mem
-        self.offloading_ratio = 0
+        if self.offloading_ratio > 0:
+            return
+        
         print(f"offloading_ratio: {self.offloading_ratio}, kv_cache_mem: {kv_cache_mem/1024/1024/1024}GB, model_mem: {model_mem/1024/1024/1024}GB, gpu_mem: {gpu_mem/1024/1024/1024}GB")
     def transformer_block_build(self, moe_enable=True):
         return Transformer(self.device, self.modelinfos, self.request_batch, moe_enable, self.parallel_degree).build()
@@ -169,21 +178,59 @@ class System:
         self.ffn_model = self.transformer_block_build(moe_enable=False)
     
     def sim(self, max_iteration = None, dynamic_enable = False, scheduling_enable = False):
-        if dynamic_enable:
-            self.request_stream.update_arrival_table()
+        if self.offloading_ratio > 0:
+            self.scheduling_result = (len(self.request_batch.request), 99999, 0)
+            return
 
         n_iteration = 0
         warmup_finish = 0 if self.warmup_iteration > 0 else 1
         print(f"start simulation")
         while True:
             if warmup_finish == 0:
-                print(f"warmup iteration {n_iteration}")
-                if n_iteration >= self.warmup_iteration:
-                    warmup_finish = 1
-                    n_iteration = 0
-                    print(f"warmup finish")
-            else:
-                print(f"iteration {n_iteration}")
+                "start warmup"
+                for i in range(self.warmup_iteration):
+                    #print(f"warmup iteration {i}")
+                    cluster_mapping_table = self.pim_profile_table.cluster_mapping_table
+                    hit_clusters_counts = 0
+                    miss_clusters_counts = 0
+                    activated_clusters_table = self.request_batch.gen_activated_clusters()
+                    
+                    for request_id, clusters in activated_clusters_table.items():
+                        for cluster_id in clusters:
+                            # default kv_head_id is 0
+                            key = (request_id, 0, int(cluster_id))
+                            if key in cluster_mapping_table: # PIM cluster hit
+                                stack, pch, bg, _ = cluster_mapping_table[key]
+                                self.pim_profile_table.update(request_id, 0, cluster_id)
+                                hit_clusters_counts += 1
+                            else: # HBF cluster miss
+                                miss_clusters_counts += 1
+                                self.hbf_track_table[request_id].update(request_id, 0, cluster_id)
+                    print(f"warmup iteration {i}, hit_clusters_counts: {hit_clusters_counts}, miss_clusters_counts: {miss_clusters_counts}, hit_ratio: {hit_clusters_counts / (hit_clusters_counts + miss_clusters_counts)}")
+
+                    if i % self.scheduling_interval == 0:
+                        self.pim_profile_table.leakage_average()
+                        #self.hbf_track_table.leakage_average()
+                        average_utilization, _, total_variance = self.pim_profile_table._get_balance_meta()
+                        self.var_history.append((average_utilization, total_variance, 0)) # 0: no scheduling, 1: scheduling
+                        for request_id, track_table in self.hbf_track_table.items():
+                            track_table.leakage_average()
+                            _,n_promotions = promotion(track_table, self.pim_profile_table, 256)
+                            #print(f"n_promotions: {n_promotions}")
+                        print(f"request_batch: {len(self.request_batch.request)}, average_utilization: {average_utilization}, total_variance: {total_variance}")
+
+                        n_swaps = 0
+                        for error_threshold in [0.3, 0.2, 0.1, 0.05]:
+                            initial_variance, final_variance, balance_history, swaps = self.pim_profile_table.greedy_balance_load(error_threshold)
+                            n_swaps += swaps
+                            self.balance_history.append([balance_history, error_threshold])
+                        self.var_history.append((average_utilization, total_variance, 1))
+                        print(f"n_swaps: {n_swaps}, variance: {initial_variance}, final_variance: {final_variance}")
+                    self.request_batch.update()
+                warmup_finish = 1
+            
+                print(f"warmup finish")
+            print(f"iteration {n_iteration}")
             moe_en = 1
             layer_wise_sim = 0
             # layer-wise simulation
@@ -337,6 +384,10 @@ class System:
                                 iteration_energy += energy * self.n_block / 2
                                 iteration_latency += latency * self.n_block / 2
                 else: # qwen-3
+                    iteration_energy = 0
+                    iteration_latency = 0
+                    iteration_mem_energy = 0
+                    iteration_compute_energy = 0   
                     for layer in self.moe_model:
                         if layer.type == LayerType.SpAt_Score_Context or layer.type == LayerType.SpAt_Similarity:
                             if self.device == DeviceType.GPU:
@@ -370,21 +421,31 @@ class System:
 
             n_iteration += 1
             print(f"iteration {n_iteration}, iteration_energy: {iteration_energy}, iteration_mem_energy: {iteration_mem_energy}, iteration_latency: {iteration_latency}")
+            if self.scheduling_success == 1 or self.device == DeviceType.GPU:
+                request_count = len(self.request_batch.request)
+                throughput = request_count / iteration_latency if iteration_latency > 0 else 0
+                self.scheduling_result = (request_count, iteration_latency, throughput)
+                print(f"[Scheduling Result] request_count: {request_count}, iteration_latency: {iteration_latency}, throughput: {throughput}")
+                return request_count, iteration_latency, throughput
+                
             self.request_batch.update()
-            if self.device != DeviceType.GPU:
+            if self.device != DeviceType.GPU and n_iteration % self.scheduling_interval == 0:
+                self.pim_profile_table.leakage_average()
                 average_utilization, _, total_variance = self.pim_profile_table._get_balance_meta()
                 self.var_history.append((average_utilization, total_variance, 0)) # 0: no scheduling, 1: scheduling
-                _,n_promotions = promotion(self.hbf_track_table, self.pim_profile_table, 4096)
-                print(f"n_promotions: {n_promotions}")
                 print(f"request_batch: {len(self.request_batch.request)}, average_utilization: {average_utilization}, total_variance: {total_variance}")
+                for request_id, track_table in self.hbf_track_table.items():
+                    track_table.leakage_average()
+                    _,n_promotions = promotion(track_table, self.pim_profile_table, 256)
+                    #print(f"n_promotions: {n_promotions}")
                 if warmup_finish == 1:
-                    self.energy_stats["scheduling"] += 2 * n_promotions * (2*2*128*16) * (self.GPU.energy_table['hbm'] + self.GPU.energy_table['hbm']) * self.n_device
-                    self.latency_stats["scheduling"] +=  n_promotions * (2*2*128*16) / self.GPU.hbf_memory_bandwidth + n_promotions * (2*2*128*16) / self.GPU.hbm_memory_bandwidth
+                    self.energy_stats["promotion"] += 2 * n_promotions * (2*2*128*16) * (self.GPU.energy_table['hbm'] + self.GPU.energy_table['hbm']) * self.n_device
+                    self.latency_stats["promotion"] +=  n_promotions * (2*2*128*16) / self.GPU.hbf_memory_bandwidth + n_promotions * (2*2*128*16) / self.GPU.hbm_memory_bandwidth
 
 
                 if scheduling_enable and self.device == DeviceType.HB_Sparse_PIM:
                     n_swaps = 0
-                    for error_threshold in [0.4, 0.2, 0.1, 0.05]:
+                    for error_threshold in [0.2, 0.1, 0.05, 0.025]:
                         initial_variance, final_variance, balance_history, swaps = self.pim_profile_table.greedy_balance_load(error_threshold)
                         n_swaps += swaps
                         self.balance_history.append([balance_history, error_threshold])
@@ -394,7 +455,7 @@ class System:
                         self.energy_stats["balance"] += 2 * n_swaps * (2*4*1024*8) * (self.GPU.energy_table['hbm'] + self.GPU.energy_table['hbm']) * self.n_device
                         self.latency_stats["balance"] += 2 * 2 * n_swaps * (2*4*1024*8) / self.GPU.hbm_memory_bandwidth
                     print(f"n_swaps: {n_swaps}, variance: {initial_variance}, final_variance: {final_variance}")
-
+                self.scheduling_success = 1
             # dynamic arrival request
             if dynamic_enable:
                 arrival_request = self.request_stream.get_arrival_request()

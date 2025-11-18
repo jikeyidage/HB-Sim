@@ -1,0 +1,27 @@
+========== Simulation Settings ==========
+Model            : llama4
+Sequence length  : 2048
+Requests         : 1024
+Warmup iteration : 0
+Hardware         : pim
+sparse_enable    : True
+scheduling_interval: 32
+scheduling_enable  : True
+act_frequency      : 10.0
+offloading_enable  : True
+==========================================
+
+Traceback (most recent call last):
+  File "/root/HB-Sim/src/run.py", line 251, in <module>
+    PIM_request_batch.append(i, base + 256, base + 256 + args.warmup + 256)
+  File "/root/HB-Sim/src/infra.py", line 77, in append
+    activation_table = Request_SpAt_stat(total_cluster, self.n_block, self.n_kv_head, id)
+  File "/root/HB-Sim/src/spat.py", line 18, in __init__
+    self.activated_prob_table=[[[0 for _ in range(total_cluster)] for _ in range(n_kv_head)] for _ in range(n_block)]
+  File "/root/HB-Sim/src/spat.py", line 18, in <listcomp>
+    self.activated_prob_table=[[[0 for _ in range(total_cluster)] for _ in range(n_kv_head)] for _ in range(n_block)]
+  File "/root/HB-Sim/src/spat.py", line 18, in <listcomp>
+    self.activated_prob_table=[[[0 for _ in range(total_cluster)] for _ in range(n_kv_head)] for _ in range(n_block)]
+  File "/root/HB-Sim/src/spat.py", line 18, in <listcomp>
+    self.activated_prob_table=[[[0 for _ in range(total_cluster)] for _ in range(n_kv_head)] for _ in range(n_block)]
+KeyboardInterrupt

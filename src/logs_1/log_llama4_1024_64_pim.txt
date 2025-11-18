@@ -1,0 +1,89 @@
+========== Simulation Settings ==========
+Model            : llama4
+Sequence length  : 1024
+Requests         : 64
+Warmup iteration : 64
+Hardware         : pim
+==========================================
+
+hardware_setup_start
+offloading_ratio: 0, kv_cache_mem: 252.75GB, model_mem: 748.7833499908447GB, gpu_mem: 16384.0GB
+hardware_setup_end
+moe_activation_stat: 24
+start simulation
+warmup iteration 0, hit_clusters_counts: 0, miss_clusters_counts: 8192, hit_ratio: 0.0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+n_promotions: 0
+request_batch: 64, average_utilization: 0.0, total_variance: 0.0
+n_swaps: 0, variance: 0.0, final_variance: 0.0
+warmup iteration 1, hit_clusters_counts: 0, miss_clusters_counts: 8192, hit_ratio: 0.0
+Traceback (most recent call last):
+  File "/root/HB-Sim/src/run.py", line 213, in <module>
+    pim_system.sim(scheduling_enable=True)
+  File "/root/HB-Sim/src/infra.py", line 198, in sim
+    self.hbf_track_table[request_id].update(request_id, 0, cluster_id)
+  File "/root/HB-Sim/src/spat.py", line 516, in update
+    self._push_heap(key, entry["counts"])
+KeyboardInterrupt

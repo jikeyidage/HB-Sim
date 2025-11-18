@@ -251,7 +251,7 @@ Model = {
     "dhead":128,
 }
 
-def make_model_config(name, model_name):
+def make_model_config(model_name):
     config = {}
     if model_name == 'llama4':
         config['name'] = 'llama4'
@@ -274,7 +274,7 @@ def make_model_config(name, model_name):
         config['n_q_head'] = 96
         config['dim'] = 6144
         config['hdim'] = 6144
-        config['dim_moe'] = 2560
+        config['moe_dim'] = 2560
         config['hdim_moe'] = 6144
         config['cluster_size'] = 16
         config['n_kv_head'] = 8

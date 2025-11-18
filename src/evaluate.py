@@ -8,46 +8,6 @@ import random
 import numpy as np
 import math
 from collections import defaultdict
-class GPU:
-    def __init__(self):
-        self.energy = 0
-        self.latency = 0
-
-    def execute(self, flops, size):
-        self.energy += 1
-        self.latency += 1
-        return self.energy, self.latency
-
-class COMM:
-    def __init__(self):
-        self.energy = 0
-        self.latency = 0
-
-    def execute(self, flops, size):
-        self.energy += 1
-        self.latency += 1
-        return self.energy, self.latency
-
-class Sparse_PIM:
-    def __init__(self):
-        self.energy = 0
-        self.latency = 0
-
-    def execute(self, flops, size):
-        self.energy += 1
-        self.latency += 1
-        return self.energy, self.latency
-
-class PIM:
-    def __init__(self):
-        self.energy = 0
-        self.latency = 0
-
-    def execute(self, flops, size):
-        self.energy += 1
-        self.latency += 1
-        return self.energy, self.latency
-
 
 
 
@@ -129,8 +89,10 @@ class GPU:
             for request_id in layer.request_batch.request:
                 m, n, k= layer.get_infos(request_id)
                 operation_intensity = m
-                flops = layer.get_flops()
+                flops = layer.get_flops() / (self.num_gpu / 8)
                 in1, in2, out = layer.get_size()
+                in2 = in2 / (self.num_gpu / 8)
+                out = out / (self.num_gpu / 8)
                 req_execute_time = flops/min(operation_intensity*self.peak_memory_bandwidth, self.peak_flops)
                 req_gpu_mem_energy = ((in1+out)*self.energy_table['hbm'] + in2*self.energy_table['hbf']) if self.hbf_en else (in1+in2+out)*self.energy_table['hbm']
                 req_gpu_alu_energy = flops/2*self.energy_table['alu']
@@ -141,13 +103,18 @@ class GPU:
                 mem_energy += req_gpu_mem_energy * self.num_gpu
                 compute_energy += (req_gpu_alu_energy + req_gpu_onchip_mem_energy) * self.num_gpu
 
+
         elif layer.type ==LayerType.SpAt_Score_Context:
+
             for request_id, request_info in layer.request_batch.request.items():
                 #print(f"request_id: {request_id}")
                 m, n, k= layer.get_infos(request_id)
                 operation_intensity = m
-                flops = layer.get_flops()
+                flops = layer.get_flops() / (self.num_gpu / 8)
+
                 in1, in2, out = layer.get_size()
+                in2 = in2 / (self.num_gpu / 8)
+                out = out / (self.num_gpu / 8)
                 total_activated_clusters = in2 / layer.cluster_size
                 hbm_miss_clusters_counts = 0
                 req_kv_head_activated_clusters = activated_clusters_table
@@ -156,7 +123,9 @@ class GPU:
 
                 # 判断是否需要CPU-Offloading
                 if self.offloading_ratio > 0:
-                    clusters_in_cpu = (req_kv_head_activated_clusters > (request_info["total_cluster"] * self.offloading_ratio) ).sum()
+                    clusters_in_cpu = 0
+                    for request_id, clusters in activated_clusters_table.items():
+                        clusters_in_cpu += (clusters > (request_info["total_cluster"]/2 * (1 - self.offloading_ratio))).sum()
                     #print(f"clusters_in_cpu: {clusters_in_cpu}")
                     cpu_latency = clusters_in_cpu * layer.cluster_size * layer.head_dim / self.cpu_comm_bandwidth
                     cpu_energy = clusters_in_cpu * layer.cluster_size * layer.head_dim * (self.energy_table['comm'] + self.energy_table['dimm'] + self.energy_table['hbm'])
@@ -175,14 +144,16 @@ class GPU:
                 energy += (compute_energy + cpu_energy) * self.num_gpu
                 mem_energy += gpu_mem_energy * self.num_gpu
                 compute_energy += (gpu_alu_energy + gpu_onchip_mem_energy) * self.num_gpu
-                print(f"layer.name: {layer.name}, layer.type: {layer.type}, energy: {energy}, execute_time: {execute_time}")
+                #print(f"layer.name: {layer.name}, layer.type: {layer.type}, energy: {energy}, execute_time: {execute_time}")
         elif layer.type == LayerType.SpAt_Softmax:
 
             for request_id in layer.request_batch.request.keys():
                 m, n, k= layer.get_infos(request_id)
                 operation_intensity = m
-                flops = layer.get_flops()
+                flops = layer.get_flops() / (self.num_gpu / 8)
                 in1, in2, out = layer.get_size()
+                in2 = in2 / (self.num_gpu / 8)
+                out = out / (self.num_gpu / 8)
                 req_execute_time = flops/min(operation_intensity*self.peak_memory_bandwidth, self.peak_flops)
                 req_gpu_mem_energy = (in1+in2+out)*self.energy_table['hbm']
                 req_gpu_alu_energy = flops/2*self.energy_table['alu']
@@ -249,7 +220,7 @@ class PIM:
                         pim_activated_table[stack][pch][bg] += 1
                         hit_clusters_counts += 1
                     else: # HBF cluster hit
-                        hbf_track_table.update(request_id, 0, cluster_id)
+                        hbf_track_table[request_id].update(request_id, 0, cluster_id)
                         missing_clusters[0][request_id].append(cluster_id)
                         missing_clusters_counts += 1
 
@@ -290,7 +261,7 @@ class PIM:
                         for bg in range(self.num_bg_per_pch):
                             pim_bg_latency[stack * self.num_pch_per_stack * self.num_bg_per_pch + pch * self.num_bg_per_pch + bg] = pim_activated_table[stack][pch][bg] * (self.t_row + 2*self.t_compute * operation_intensity * self.n_compute_per_row) # 2: 1PE FOR 2Banks
                             pim_bg_energy[stack * self.num_pch_per_stack * self.num_bg_per_pch + pch * self.num_bg_per_pch + bg] = pim_activated_table[stack][pch][bg] * (self.e_row + self.e_read * self.n_compute_per_row + self.e_compute * operation_intensity * self.n_compute_per_row) * self.n_bk_per_bg
-                pim_execute_time =  max(pim_bg_latency) 
+                pim_execute_time =  np.percentile(pim_bg_latency, 50) 
                 pim_energy = sum(pim_bg_energy) * self.num_pim_device 
             else: # pim
                 pim_pch_latency = [0 for _ in range(self.num_pim_stack * self.num_pch_per_stack)]
@@ -300,9 +271,9 @@ class PIM:
                         for bg in range(self.num_bg_per_pch):
                             pim_pch_latency[stack * self.num_pch_per_stack + pch] += pim_activated_table[stack][pch][bg] * (self.t_row + 2 * self.t_compute * operation_intensity  * self.n_compute_per_row)
                             pim_pch_energy[stack * self.num_pch_per_stack + pch] += pim_activated_table[stack][pch][bg] * (self.e_row + self.e_read * self.n_compute_per_row + self.e_compute * operation_intensity * self.n_compute_per_row) * self.n_bk_per_pch
-                
-                pim_execute_time = max(pim_pch_latency) 
-                pim_energy = sum(pim_pch_energy) * self.num_pim_device 
+
+                pim_execute_time = np.percentile(pim_pch_latency, 50)
+                pim_energy = sum(pim_pch_energy) * self.num_pim_device
 
             execute_time = 2 * max(pim_execute_time, gpu_execute_time + GPU.mem_init_latency)
             energy = 2 * (pim_energy + gpu_energy)

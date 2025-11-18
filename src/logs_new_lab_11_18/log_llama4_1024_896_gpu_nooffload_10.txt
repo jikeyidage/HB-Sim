@@ -1,0 +1,30 @@
+========== Simulation Settings ==========
+Model            : llama4
+Sequence length  : 1024
+Requests         : 896
+Warmup iteration : 0
+Hardware         : gpu
+sparse_enable    : True
+scheduling_interval: 32
+scheduling_enable  : True
+act_frequency      : 10.0
+offloading_enable  : False
+==========================================
+
+request_batch.activated_clusters: {}
+hardware_setup_start
+offloading_ratio: 0, kv_cache_mem: 3370.5GB, model_mem: 748.7833499908447GB, gpu_mem: 5760.0GB
+hardware_setup_end
+moe_activation_stat: 100
+start simulation
+iteration 0
+iteration 1, iteration_energy: 54.416086275195056, iteration_mem_energy: 32.57266555846648, iteration_latency: 0.03469957632422966
+[Scheduling Result] request_count: 896, iteration_latency: 0.03469957632422966, throughput: 25821.640922294213
+gpu_energy: {'qkv': 0.9145765016371199, 'spat_score_context': 8.792218282229944, 'spat_similarity': 5.502738314035164, 'spat_softmax': 0.6515129843712126, 'proj': 0.6590608441343999, 'comm': 4.318405066752, 'norm': 0.6515129843712, 'moe': 30.63324642115596, 'ffn': 2.2928148765081597, 'scheduling': 0, 'promotion': 0, 'balance': 0, 'sum': 54.416086275195056, 'mem_energy': 32.57266555846648, 'compute_energy': 18.887387477974965}
+-----------------------------
+gpu_latency: {'qkv': 8.768891562666667e-05, 'spat_score_context': 0.017702092800000197, 'spat_similarity': 0.0016021728515625, 'spat_softmax': 5.0067901611328125e-05, 'proj': 6.263493973333333e-05, 'comm': 0.006380208333333333, 'norm': 4.893354666666666e-07, 'moe': 0.008607467225519628, 'ffn': 0.000206754021376, 'scheduling': 0, 'promotion': 0, 'balance': 0, 'sum': 0.03469957632422966}
+-----------------------------
+gpu_energy: 54.416086275195056, gpu_latency: 0.03469957632422966
+-----------------------------
+Scheduling Result → request_count: 896, iteration_latency: 0.03469957632422966, throughput: 25821.640922294213
+[CSV] 已写入结果到 ./new_csv/result_llama4_1024_896_gpu_nooffload_11_18.csv

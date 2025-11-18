@@ -18,7 +18,7 @@ class Request_SpAt_stat():
         self.activated_prob_table=[[[0 for _ in range(total_cluster)] for _ in range(n_kv_head)] for _ in range(n_block)]
         np.random.seed(seed)
         
-        for block in range(n_block):
+        for block in range(1):
             for kv_head in range(1):
                 seed = seed + 1
                 if prob_func == "power_law":
