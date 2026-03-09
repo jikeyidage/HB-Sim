@@ -24,6 +24,8 @@ class GPU:
         self.aggregate_memory_capacity = config['MEM_CAPACITY_PER_DEVICE'] * self.num_gpu
         self.gpu_comm_bandwidth = config['GPU_COMM_BANDWIDTH']
         self.cpu_comm_bandwidth = config['CPU_COMM_BANDWIDTH']
+        # 是否启用 Infinigen 理想 prefetch（由 run.py 传入，在 infra.System.sim 中通过 max(exe-cpu, cpu) 生效）
+        self.prefetch_ideal = config.get('PREFETCH_IDEAL', True)
         self.energy_table = config['ENERGY_TABLE']
         self.hbf_memory_bandwidth = config['GPU_HBF_BANDWIDTH'] if self.hbf_en else 0
         self.hbm_memory_bandwidth = config['GPU_HBM_BANDWIDTH']
@@ -48,6 +50,8 @@ class GPU:
         energy = 0
         mem_energy = 0
         compute_energy = 0
+        # Infinigen-style prefetch：把与 CPU offload 相关的时间单独统计出来，交给上层做 max(exe-cpu, cpu)
+        cpu_latency_layer = 0.0
         if layer.type in [LayerType.FC, LayerType.MATMUL, LayerType.NORM, LayerType.ACT]:
             execute_time = flops/min(operation_intensity*self.peak_memory_bandwidth, self.peak_flops) + self.mem_init_latency
             gpu_mem_energy = ((in1+out)*self.energy_table['hbm'] + in2*self.energy_table['hbf']) if self.hbf_en else ((in1+in2+out)*self.energy_table['hbm'])
@@ -124,15 +128,19 @@ class GPU:
                 # 判断是否需要CPU-Offloading
                 if self.offloading_ratio > 0:
                     clusters_in_cpu = 0
-                    for request_id, clusters in activated_clusters_table.items():
-                        clusters_in_cpu += (clusters > (request_info["total_cluster"]/2 * (1 - self.offloading_ratio))).sum()
+                    clusters = req_kv_head_activated_clusters[request_id] # 或 .get(request_id,...)
+                    clusters_in_cpu =(clusters >(request_info["total_cluster"]/2 *(1 - self.offloading_ratio))).sum()
+                    #for request_id, clusters in activated_clusters_table.items():
+                    #    clusters_in_cpu += (clusters > (request_info["total_cluster"]/2 * (1 - self.offloading_ratio))).sum()
                     #print(f"clusters_in_cpu: {clusters_in_cpu}")
                     cpu_latency = clusters_in_cpu * layer.cluster_size * layer.head_dim / self.cpu_comm_bandwidth
                     cpu_energy = clusters_in_cpu * layer.cluster_size * layer.head_dim * (self.energy_table['comm'] + self.energy_table['dimm'] + self.energy_table['hbm'])
-                    hbm_miss_clusters_counts +=1
+                    hbm_miss_clusters_counts = clusters_in_cpu
                 else:
                     cpu_latency = 0
                     cpu_energy = 0
+                # 记录本层 CPU offload 的总通信时间
+                cpu_latency_layer += cpu_latency
                 gpu_hit_clusters_counts = total_activated_clusters - hbm_miss_clusters_counts
                 gpu_mem_energy = ((in1+out)*self.energy_table['hbm'] + in2*self.energy_table['hbf']) if self.hbf_en else ((in1+in2+out)*self.energy_table['hbm'])
                 gpu_alu_energy = flops/2*self.energy_table['alu']
@@ -166,7 +174,8 @@ class GPU:
                     
 
         
-        return energy, execute_time, mem_energy, compute_energy
+        # 额外返回 cpu_latency_layer，供 infra 层按 Infinigen 公式做 max(exe-cpu, cpu)
+        return energy, execute_time, mem_energy, compute_energy, cpu_latency_layer
 
 
 class PIM:
@@ -192,6 +201,8 @@ class PIM:
     def execute(self, layer, request_batch=None, pim_profile_table:PIM_Profile_Table=None, hbf_track_table:HBF_Track_Table=None, GPU=None, block_id=0):
         #print(f"PIM execute layer: {layer.name}, type: {layer.type}")
         mem_energy, compute_energy = 0, 0
+        # 当前 PIM 路径不使用 CPU offload，预留字段以便与 GPU 接口一致
+        cpu_latency_layer = 0.0
 
         if layer.type == LayerType.SpAt_Score_Context:
 
@@ -305,6 +316,6 @@ class PIM:
             execute_time = 0
     
         # update table
-        return energy, execute_time, mem_energy, compute_energy
+        return energy, execute_time, mem_energy, compute_energy, cpu_latency_layer
 
 

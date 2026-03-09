@@ -76,15 +76,18 @@ ENERGY_TABLE['SparsePIM']['compute'] = 0.32*16 * Energy_unit #pJ/16MAC
 def make_gpu_config(
                     num_gpu=None,
                     hbf_en=False,
+                    prefetch_ideal=True,
 ):
     config = {}
     config["HBF_EN"] = hbf_en
+    # Infinigen 理想 prefetch：CPU offload 时延取 max(计算, prefetch 通信)，与 run 中 offloading_enable 配合
+    config["PREFETCH_IDEAL"] = prefetch_ideal
     config["NUM_DEVICE"] = 8 if num_gpu is None else num_gpu
     config["FLOPS_PER_DEVICE"] = 4.5*1000*1000 *1000 *1000* 1000 #4500TFLOPS
     config['MEM_CAPACITY_PER_DEVICE'] = 2048 *1024 * 1024 * 1024 if hbf_en else 180 *1024 *1024*1024
     config['GPU_COMM_BANDWIDTH'] = 900 * 1024 *1024 * 1024
-    config['CPU_COMM_BANDWIDTH'] = 25 * 1024 *1024 * 1024
-    config['GPU_HBF_BANDWIDTH'] =  4 * 1.6 * 1024 * 1024 *1024 * 1024
+    config['CPU_COMM_BANDWIDTH'] = 64 * 1024 *1024 * 1024
+    config['GPU_HBF_BANDWIDTH'] =  4 * 1.6 * 1024 * 1024 *1024 * 1024 / 2
     config['GPU_HBM_BANDWIDTH'] = 4 * 1024 * 1024 * 1024 * 1024 if hbf_en else 8 * 1024 * 1024 * 1024 * 1024
     config['ENERGY_TABLE'] = ENERGY_TABLE['GPU']
 

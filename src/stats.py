@@ -31,11 +31,13 @@ def latency_stats():
         "proj": 0,
         "comm": 0,
         "norm": 0,
-        "moe":0,
-        "ffn":0,
+        "moe": 0,
+        "ffn": 0,
         "scheduling": 0,
         "promotion": 0,
         "balance": 0,
-        "sum":0,
+        # 额外统计：CPU offload 相关的总时延（Infinigen-style）
+        "cpu_offload": 0,
+        "sum": 0,
     }
     return latency_stats

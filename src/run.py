@@ -48,6 +48,8 @@ LATENCY_FIELDS = [
     "scheduling",
     "promotion",
     "balance",
+    # 额外统计：CPU offload 相关时延
+    "cpu_offload",
     "sum",
 ]
 
@@ -58,13 +60,13 @@ def parse_args():
     parser.add_argument("--model", type=str, default="llama4",
                         help="Model name (default: llama4)")
 
-    parser.add_argument("--length", type=int, default=8192,
+    parser.add_argument("--length", type=int, default=1024,
                         help="Base sequence length (default: 8192)")
 
     parser.add_argument("--request", type=int, default=64,
                         help="Number of requests (default: 64)")
 
-    parser.add_argument("--warmup", type=int, default=0,
+    parser.add_argument("--warmup", type=int, default=128,
                         help="Warmup iteration (default: 512)")
 
     parser.add_argument("--hw", type=str, default="pim",
@@ -89,6 +91,10 @@ def parse_args():
     parser.add_argument("--offloading_enable", type=lambda x: str(x).lower() in ('true','1','yes','y'),
                         default=False,
                         help="Enable offloading (true/false). Default: false")
+    
+    parser.add_argument("--prefetch_ideal", type=lambda x: str(x).lower() in ('true','1','yes','y'),
+                        default=False,
+                        help="Enable prefetch ideal (true/false). Default: true")
 
     return parser.parse_args()
 
@@ -100,7 +106,7 @@ def write_stats_csv(model_name, length, request, hw, act_freq, energy_stats_dict
     列: model,length,request,hw, energy_<field>..., latency_<field>..., scheduling_request_count, scheduling_iteration_latency, scheduling_throughput
     """
     offload_str = "offload" if offloading_enable else "nooffload"
-    csv_file = f"./new_csv/result_{model_name}_{length}_{request}_{hw}_{offload_str}_11_18.csv"
+    csv_file = f"./csv_2_27_pim_half/result_{model_name}_{length}_{request}_{hw}_{offload_str}.csv"
     write_header = not os.path.exists(csv_file)
 
     with open(csv_file, "a", newline="") as f:
@@ -149,6 +155,7 @@ if __name__ == "__main__":
     print(f"scheduling_enable  : {args.scheduling_enable}")
     print(f"act_frequency      : {args.act_frequency}")
     print(f"offloading_enable  : {args.offloading_enable}")
+    print(f"prefetch_ideal    : {args.prefetch_ideal}")
     print("==========================================\n")
 
     model = make_model_config(args.model)
@@ -175,14 +182,14 @@ if __name__ == "__main__":
     Hardware_config_PIM = {
         "device": DeviceType.HB_Sparse_PIM,
         "n_device": 8,
-        "GPU": make_gpu_config(8, hbf_en=True),
+        "GPU": make_gpu_config(8, hbf_en=True, prefetch_ideal=args.prefetch_ideal),
         "PIM": make_pim_config(num_pim_device=8, num_pim_stack=4, sparse_enable=pim_sparse_flag),
     }
 
     Hardware_config_GPU = {
         "device": DeviceType.GPU,
         "n_device": 8,
-        "GPU": make_gpu_config(8, hbf_en=False),
+        "GPU": make_gpu_config(8, hbf_en=False, prefetch_ideal=args.prefetch_ideal),
         "PIM": make_pim_config(num_pim_device=2, num_pim_stack=4, sparse_enable=gpu_pim_sparse_flag),
     }
 
@@ -248,7 +255,7 @@ if __name__ == "__main__":
         request_track_table=   {}
         base = args.length
         for i in range(args.request):
-            PIM_request_batch.append(i, base + 256, base + 256 + args.warmup + 256)
+            PIM_request_batch.append(i, base + 256, base + 256 + args.warmup + 4)
             #print(args.warmup)
             request_track_table[i] = HBF_Track_Table(int(args.length / act_frequency * 1.5))
         PIM_pim_profile_table = PIM_Profile_Table(Hardware_config_PIM["PIM"])

@@ -1,0 +1,188 @@
+========== Simulation Settings ==========
+Model            : llama4
+Sequence length  : 1024
+Requests         : 256
+Warmup iteration : 128
+Hardware         : pim
+sparse_enable    : True
+scheduling_interval: 32
+scheduling_enable  : True
+act_frequency      : 10
+offloading_enable  : True
+prefetch_ideal    : False
+==========================================
+
+hardware_setup_start
+offloading_ratio: 0, kv_cache_mem: 1059.0GB, model_mem: 748.7833499908447GB, gpu_mem: 16384.0GB
+hardware_setup_end
+moe_activation_stat: 62
+start simulation
+warmup iteration 0, hit_clusters_counts: 0, miss_clusters_counts: 32768, hit_ratio: 0.0
+request_batch: 256, average_utilization: 0.0, total_variance: 0.0
+n_swaps: 0, variance: 0.0, final_variance: 0.0
+warmup iteration 1, hit_clusters_counts: 0, miss_clusters_counts: 33024, hit_ratio: 0.0
+warmup iteration 2, hit_clusters_counts: 0, miss_clusters_counts: 33024, hit_ratio: 0.0
+warmup iteration 3, hit_clusters_counts: 0, miss_clusters_counts: 33024, hit_ratio: 0.0
+warmup iteration 4, hit_clusters_counts: 0, miss_clusters_counts: 33024, hit_ratio: 0.0
+warmup iteration 5, hit_clusters_counts: 0, miss_clusters_counts: 33024, hit_ratio: 0.0
+warmup iteration 6, hit_clusters_counts: 0, miss_clusters_counts: 33024, hit_ratio: 0.0
+warmup iteration 7, hit_clusters_counts: 0, miss_clusters_counts: 33024, hit_ratio: 0.0
+warmup iteration 8, hit_clusters_counts: 0, miss_clusters_counts: 33024, hit_ratio: 0.0
+warmup iteration 9, hit_clusters_counts: 0, miss_clusters_counts: 33024, hit_ratio: 0.0
+warmup iteration 10, hit_clusters_counts: 0, miss_clusters_counts: 33024, hit_ratio: 0.0
+warmup iteration 11, hit_clusters_counts: 0, miss_clusters_counts: 33280, hit_ratio: 0.0
+warmup iteration 12, hit_clusters_counts: 0, miss_clusters_counts: 33280, hit_ratio: 0.0
+warmup iteration 13, hit_clusters_counts: 0, miss_clusters_counts: 33280, hit_ratio: 0.0
+warmup iteration 14, hit_clusters_counts: 0, miss_clusters_counts: 33280, hit_ratio: 0.0
+warmup iteration 15, hit_clusters_counts: 0, miss_clusters_counts: 33280, hit_ratio: 0.0
+warmup iteration 16, hit_clusters_counts: 0, miss_clusters_counts: 33280, hit_ratio: 0.0
+warmup iteration 17, hit_clusters_counts: 0, miss_clusters_counts: 33280, hit_ratio: 0.0
+warmup iteration 18, hit_clusters_counts: 0, miss_clusters_counts: 33280, hit_ratio: 0.0
+warmup iteration 19, hit_clusters_counts: 0, miss_clusters_counts: 33280, hit_ratio: 0.0
+warmup iteration 20, hit_clusters_counts: 0, miss_clusters_counts: 33280, hit_ratio: 0.0
+warmup iteration 21, hit_clusters_counts: 0, miss_clusters_counts: 33536, hit_ratio: 0.0
+warmup iteration 22, hit_clusters_counts: 0, miss_clusters_counts: 33536, hit_ratio: 0.0
+warmup iteration 23, hit_clusters_counts: 0, miss_clusters_counts: 33536, hit_ratio: 0.0
+warmup iteration 24, hit_clusters_counts: 0, miss_clusters_counts: 33536, hit_ratio: 0.0
+warmup iteration 25, hit_clusters_counts: 0, miss_clusters_counts: 33536, hit_ratio: 0.0
+warmup iteration 26, hit_clusters_counts: 0, miss_clusters_counts: 33536, hit_ratio: 0.0
+warmup iteration 27, hit_clusters_counts: 0, miss_clusters_counts: 33536, hit_ratio: 0.0
+warmup iteration 28, hit_clusters_counts: 0, miss_clusters_counts: 33536, hit_ratio: 0.0
+warmup iteration 29, hit_clusters_counts: 0, miss_clusters_counts: 33536, hit_ratio: 0.0
+warmup iteration 30, hit_clusters_counts: 0, miss_clusters_counts: 33536, hit_ratio: 0.0
+warmup iteration 31, hit_clusters_counts: 0, miss_clusters_counts: 33792, hit_ratio: 0.0
+warmup iteration 32, hit_clusters_counts: 0, miss_clusters_counts: 33792, hit_ratio: 0.0
+request_batch: 256, average_utilization: 0.0, total_variance: 0.0
+n_swaps: 0, variance: 3.8278677717708094, final_variance: 3.8278677717708094
+warmup iteration 33, hit_clusters_counts: 13437, miss_clusters_counts: 20355, hit_ratio: 0.3976384943181818
+warmup iteration 34, hit_clusters_counts: 13365, miss_clusters_counts: 20427, hit_ratio: 0.3955078125
+warmup iteration 35, hit_clusters_counts: 13254, miss_clusters_counts: 20538, hit_ratio: 0.39222301136363635
+warmup iteration 36, hit_clusters_counts: 13381, miss_clusters_counts: 20411, hit_ratio: 0.39598129734848486
+warmup iteration 37, hit_clusters_counts: 13435, miss_clusters_counts: 20357, hit_ratio: 0.3975793087121212
+warmup iteration 38, hit_clusters_counts: 13224, miss_clusters_counts: 20568, hit_ratio: 0.3913352272727273
+warmup iteration 39, hit_clusters_counts: 13335, miss_clusters_counts: 20457, hit_ratio: 0.3946200284090909
+warmup iteration 40, hit_clusters_counts: 13365, miss_clusters_counts: 20427, hit_ratio: 0.3955078125
+warmup iteration 41, hit_clusters_counts: 13394, miss_clusters_counts: 20654, hit_ratio: 0.3933858082706767
+warmup iteration 42, hit_clusters_counts: 13410, miss_clusters_counts: 20638, hit_ratio: 0.39385573308270677
+warmup iteration 43, hit_clusters_counts: 13315, miss_clusters_counts: 20733, hit_ratio: 0.39106555451127817
+warmup iteration 44, hit_clusters_counts: 13327, miss_clusters_counts: 20721, hit_ratio: 0.39141799812030076
+warmup iteration 45, hit_clusters_counts: 13268, miss_clusters_counts: 20780, hit_ratio: 0.38968515037593987
+warmup iteration 46, hit_clusters_counts: 13333, miss_clusters_counts: 20715, hit_ratio: 0.391594219924812
+warmup iteration 47, hit_clusters_counts: 13324, miss_clusters_counts: 20724, hit_ratio: 0.3913298872180451
+warmup iteration 48, hit_clusters_counts: 13323, miss_clusters_counts: 20725, hit_ratio: 0.39130051691729323
+warmup iteration 49, hit_clusters_counts: 13337, miss_clusters_counts: 20711, hit_ratio: 0.39171170112781956
+warmup iteration 50, hit_clusters_counts: 13429, miss_clusters_counts: 20619, hit_ratio: 0.39441376879699247
+warmup iteration 51, hit_clusters_counts: 13349, miss_clusters_counts: 20955, hit_ratio: 0.38913829291044777
+warmup iteration 52, hit_clusters_counts: 13422, miss_clusters_counts: 20882, hit_ratio: 0.39126632462686567
+warmup iteration 53, hit_clusters_counts: 13391, miss_clusters_counts: 20913, hit_ratio: 0.3903626399253731
+warmup iteration 54, hit_clusters_counts: 13338, miss_clusters_counts: 20966, hit_ratio: 0.3888176305970149
+warmup iteration 55, hit_clusters_counts: 13379, miss_clusters_counts: 20925, hit_ratio: 0.3900128264925373
+warmup iteration 56, hit_clusters_counts: 13291, miss_clusters_counts: 21013, hit_ratio: 0.38744752798507465
+warmup iteration 57, hit_clusters_counts: 13374, miss_clusters_counts: 20930, hit_ratio: 0.38986707089552236
+warmup iteration 58, hit_clusters_counts: 13420, miss_clusters_counts: 20884, hit_ratio: 0.3912080223880597
+warmup iteration 59, hit_clusters_counts: 13292, miss_clusters_counts: 21012, hit_ratio: 0.38747667910447764
+warmup iteration 60, hit_clusters_counts: 13369, miss_clusters_counts: 20935, hit_ratio: 0.38972131529850745
+warmup iteration 61, hit_clusters_counts: 13396, miss_clusters_counts: 21164, hit_ratio: 0.38761574074074073
+warmup iteration 62, hit_clusters_counts: 13431, miss_clusters_counts: 21129, hit_ratio: 0.38862847222222224
+warmup iteration 63, hit_clusters_counts: 13444, miss_clusters_counts: 21116, hit_ratio: 0.3890046296296296
+warmup iteration 64, hit_clusters_counts: 13347, miss_clusters_counts: 21213, hit_ratio: 0.38619791666666664
+request_batch: 256, average_utilization: 229.31982421875, total_variance: 22.101014487469822
+n_swaps: 0, variance: 2.521990192717951, final_variance: 2.521990192717951
+warmup iteration 65, hit_clusters_counts: 19879, miss_clusters_counts: 14681, hit_ratio: 0.5752025462962963
+warmup iteration 66, hit_clusters_counts: 19863, miss_clusters_counts: 14697, hit_ratio: 0.5747395833333333
+warmup iteration 67, hit_clusters_counts: 19906, miss_clusters_counts: 14654, hit_ratio: 0.5759837962962963
+warmup iteration 68, hit_clusters_counts: 19863, miss_clusters_counts: 14697, hit_ratio: 0.5747395833333333
+warmup iteration 69, hit_clusters_counts: 19832, miss_clusters_counts: 14728, hit_ratio: 0.5738425925925926
+warmup iteration 70, hit_clusters_counts: 19810, miss_clusters_counts: 14750, hit_ratio: 0.5732060185185185
+warmup iteration 71, hit_clusters_counts: 19913, miss_clusters_counts: 14903, hit_ratio: 0.5719496783088235
+warmup iteration 72, hit_clusters_counts: 19965, miss_clusters_counts: 14851, hit_ratio: 0.5734432444852942
+warmup iteration 73, hit_clusters_counts: 20009, miss_clusters_counts: 14807, hit_ratio: 0.57470703125
+warmup iteration 74, hit_clusters_counts: 19815, miss_clusters_counts: 15001, hit_ratio: 0.5691348805147058
+warmup iteration 75, hit_clusters_counts: 20091, miss_clusters_counts: 14725, hit_ratio: 0.5770622702205882
+warmup iteration 76, hit_clusters_counts: 19800, miss_clusters_counts: 15016, hit_ratio: 0.5687040441176471
+warmup iteration 77, hit_clusters_counts: 20039, miss_clusters_counts: 14777, hit_ratio: 0.5755687040441176
+warmup iteration 78, hit_clusters_counts: 19892, miss_clusters_counts: 14924, hit_ratio: 0.5713465073529411
+warmup iteration 79, hit_clusters_counts: 19762, miss_clusters_counts: 15054, hit_ratio: 0.5676125919117647
+warmup iteration 80, hit_clusters_counts: 19950, miss_clusters_counts: 14866, hit_ratio: 0.5730124080882353
+warmup iteration 81, hit_clusters_counts: 19945, miss_clusters_counts: 15127, hit_ratio: 0.5686872718978102
+warmup iteration 82, hit_clusters_counts: 19952, miss_clusters_counts: 15120, hit_ratio: 0.5688868613138686
+warmup iteration 83, hit_clusters_counts: 19908, miss_clusters_counts: 15164, hit_ratio: 0.567632299270073
+warmup iteration 84, hit_clusters_counts: 19916, miss_clusters_counts: 15156, hit_ratio: 0.5678604014598541
+warmup iteration 85, hit_clusters_counts: 19965, miss_clusters_counts: 15107, hit_ratio: 0.5692575273722628
+warmup iteration 86, hit_clusters_counts: 19807, miss_clusters_counts: 15265, hit_ratio: 0.5647525091240876
+warmup iteration 87, hit_clusters_counts: 19964, miss_clusters_counts: 15108, hit_ratio: 0.5692290145985401
+warmup iteration 88, hit_clusters_counts: 19999, miss_clusters_counts: 15073, hit_ratio: 0.5702269616788321
+warmup iteration 89, hit_clusters_counts: 19808, miss_clusters_counts: 15264, hit_ratio: 0.5647810218978102
+warmup iteration 90, hit_clusters_counts: 19801, miss_clusters_counts: 15271, hit_ratio: 0.5645814324817519
+warmup iteration 91, hit_clusters_counts: 19979, miss_clusters_counts: 15349, hit_ratio: 0.5655287590579711
+warmup iteration 92, hit_clusters_counts: 20042, miss_clusters_counts: 15286, hit_ratio: 0.5673120471014492
+warmup iteration 93, hit_clusters_counts: 19960, miss_clusters_counts: 15368, hit_ratio: 0.5649909420289855
+warmup iteration 94, hit_clusters_counts: 19717, miss_clusters_counts: 15611, hit_ratio: 0.5581125452898551
+warmup iteration 95, hit_clusters_counts: 19948, miss_clusters_counts: 15380, hit_ratio: 0.564651268115942
+warmup iteration 96, hit_clusters_counts: 19786, miss_clusters_counts: 15542, hit_ratio: 0.5600656702898551
+request_batch: 256, average_utilization: 339.51123046875, total_variance: 20.25149181545823
+n_swaps: 0, variance: 1.9779891342582068, final_variance: 1.9779891342582068
+warmup iteration 97, hit_clusters_counts: 24042, miss_clusters_counts: 11286, hit_ratio: 0.6805366847826086
+warmup iteration 98, hit_clusters_counts: 24135, miss_clusters_counts: 11193, hit_ratio: 0.6831691576086957
+warmup iteration 99, hit_clusters_counts: 24172, miss_clusters_counts: 11156, hit_ratio: 0.6842164855072463
+warmup iteration 100, hit_clusters_counts: 24020, miss_clusters_counts: 11308, hit_ratio: 0.6799139492753623
+warmup iteration 101, hit_clusters_counts: 24241, miss_clusters_counts: 11343, hit_ratio: 0.6812331384892086
+warmup iteration 102, hit_clusters_counts: 24277, miss_clusters_counts: 11307, hit_ratio: 0.6822448291366906
+warmup iteration 103, hit_clusters_counts: 24270, miss_clusters_counts: 11314, hit_ratio: 0.6820481115107914
+warmup iteration 104, hit_clusters_counts: 24134, miss_clusters_counts: 11450, hit_ratio: 0.6782261690647482
+warmup iteration 105, hit_clusters_counts: 24107, miss_clusters_counts: 11477, hit_ratio: 0.6774674010791367
+warmup iteration 106, hit_clusters_counts: 24109, miss_clusters_counts: 11475, hit_ratio: 0.6775236061151079
+warmup iteration 107, hit_clusters_counts: 24187, miss_clusters_counts: 11397, hit_ratio: 0.6797156025179856
+warmup iteration 108, hit_clusters_counts: 24136, miss_clusters_counts: 11448, hit_ratio: 0.6782823741007195
+warmup iteration 109, hit_clusters_counts: 24062, miss_clusters_counts: 11522, hit_ratio: 0.6762027877697842
+warmup iteration 110, hit_clusters_counts: 24228, miss_clusters_counts: 11356, hit_ratio: 0.6808678057553957
+warmup iteration 111, hit_clusters_counts: 24236, miss_clusters_counts: 11604, hit_ratio: 0.6762276785714286
+warmup iteration 112, hit_clusters_counts: 24238, miss_clusters_counts: 11602, hit_ratio: 0.6762834821428572
+warmup iteration 113, hit_clusters_counts: 24167, miss_clusters_counts: 11673, hit_ratio: 0.6743024553571428
+warmup iteration 114, hit_clusters_counts: 24146, miss_clusters_counts: 11694, hit_ratio: 0.6737165178571428
+warmup iteration 115, hit_clusters_counts: 23964, miss_clusters_counts: 11876, hit_ratio: 0.6686383928571429
+warmup iteration 116, hit_clusters_counts: 24273, miss_clusters_counts: 11567, hit_ratio: 0.6772600446428572
+warmup iteration 117, hit_clusters_counts: 24075, miss_clusters_counts: 11765, hit_ratio: 0.6717354910714286
+warmup iteration 118, hit_clusters_counts: 24173, miss_clusters_counts: 11667, hit_ratio: 0.6744698660714286
+warmup iteration 119, hit_clusters_counts: 24131, miss_clusters_counts: 11709, hit_ratio: 0.6732979910714286
+warmup iteration 120, hit_clusters_counts: 24036, miss_clusters_counts: 11804, hit_ratio: 0.6706473214285714
+warmup iteration 121, hit_clusters_counts: 24305, miss_clusters_counts: 11791, hit_ratio: 0.6733433067375887
+warmup iteration 122, hit_clusters_counts: 24098, miss_clusters_counts: 11998, hit_ratio: 0.6676085992907801
+warmup iteration 123, hit_clusters_counts: 24181, miss_clusters_counts: 11915, hit_ratio: 0.6699080230496454
+warmup iteration 124, hit_clusters_counts: 24235, miss_clusters_counts: 11861, hit_ratio: 0.6714040336879432
+warmup iteration 125, hit_clusters_counts: 24181, miss_clusters_counts: 11915, hit_ratio: 0.6699080230496454
+warmup iteration 126, hit_clusters_counts: 24131, miss_clusters_counts: 11965, hit_ratio: 0.6685228280141844
+warmup iteration 127, hit_clusters_counts: 24014, miss_clusters_counts: 12082, hit_ratio: 0.6652814716312057
+warmup finish
+iteration 0
+missing_clusters_counts: 11932, hit_clusters_counts: 24164. hit ratio: 0.6694370567375887
+sparse_enable: True, pim_execute_time: 7.89e-06, gpu_execute_time: 1.3890676200389862e-05, pim_energy: 0.00412348414464J, gpu_energy: 0.03527361217536004J, total_energy: 0.07879419264000008J
+missing_clusters_counts: 12045, hit_clusters_counts: 24051. hit ratio: 0.6663065159574468
+sparse_enable: True, pim_execute_time: 7.89e-06, gpu_execute_time: 1.4022225514054298e-05, pim_energy: 0.0041042011737599995J, gpu_energy: 0.03560652225280001J, total_energy: 0.07942144685312003J
+iteration 1, iteration_energy: 41.3145515469005, iteration_mem_energy: 30.65180359950332, iteration_latency: 0.017408280978213942
+iteration 1
+missing_clusters_counts: 12055, hit_clusters_counts: 24041. hit ratio: 0.6660294769503546
+sparse_enable: True, pim_execute_time: 7.89e-06, gpu_execute_time: 1.4033867046236992e-05, pim_energy: 0.004102494716159999J, gpu_energy: 0.03563598332159998J, total_energy: 0.07947695607551995J
+missing_clusters_counts: 12158, hit_clusters_counts: 23938. hit ratio: 0.663175975177305
+sparse_enable: True, pim_execute_time: 7.89e-06, gpu_execute_time: 1.4153774827718735e-05, pim_energy: 0.004084918202879999J, gpu_energy: 0.035939432330239995J, total_energy: 0.08004870106623999J
+iteration 2, iteration_energy: 41.34599197046786, iteration_mem_energy: 30.665451080908763, iteration_latency: 0.017421468505870497
+iteration 2
+missing_clusters_counts: 12165, hit_clusters_counts: 23931. hit ratio: 0.6629820478723404
+sparse_enable: True, pim_execute_time: 7.89e-06, gpu_execute_time: 1.416192390024662e-05, pim_energy: 0.00408372368256J, gpu_energy: 0.03596005507839999J, total_energy: 0.08008755752191998J
+missing_clusters_counts: 12164, hit_clusters_counts: 23932. hit ratio: 0.6630097517730497
+sparse_enable: True, pim_execute_time: 7.89e-06, gpu_execute_time: 1.416075974702835e-05, pim_energy: 0.00408389432832J, gpu_energy: 0.03595710897151999J, total_energy: 0.08008200659967998J
+iteration 3, iteration_energy: 41.36144573798402, iteration_mem_energy: 30.672159164989402, iteration_latency: 0.01742795051098982
+iteration 3
+missing_clusters_counts: 12076, hit_clusters_counts: 24276. hit ratio: 0.6678036971830986
+sparse_enable: True, pim_execute_time: 7.89e-06, gpu_execute_time: 1.4058314263820648e-05, pim_energy: 0.004142596469759999J, gpu_energy: 0.035697851566080005J, total_energy: 0.07968089607168001J
+missing_clusters_counts: 12172, hit_clusters_counts: 24180. hit ratio: 0.665162852112676
+sparse_enable: True, pim_execute_time: 7.89e-06, gpu_execute_time: 1.4170072972774506e-05, pim_energy: 0.004126214476799999J, gpu_energy: 0.03598067782655998J, total_energy: 0.08021378460671996J
+iteration 4, iteration_energy: 41.35630280540162, iteration_mem_energy: 30.66845150576636, iteration_latency: 0.017423703680049574
+
+========== Simulation Finished ==========
+pim_energy : {'qkv': 2.090336759316479, 'spat_score_context': 15.30733299443712, 'spat_similarity': 0.8052077179699201, 'spat_softmax': 0.8216625807359998, 'proj': 1.4997170159616, 'comm': 4.935320076288, 'norm': 0.7445862678527997, 'moe': 134.09030353453136, 'ffn': 5.0838251136614385, 'scheduling': 0, 'promotion': 0, 'balance': 0, 'sum': 165.37829206075398, 'mem_energy': 122.65786535116675, 'compute_energy': 33.47311584171994}
+------------------------------------------
+pim_latency: {'qkv': 0.0005006790161132812, 'spat_score_context': 0.005407277494668961, 'spat_similarity': 0.00151488, 'spat_softmax': 0.0001578591763973236, 'proj': 0.00035762786865234375, 'comm': 0.007291666666666668, 'norm': 2.7939677238464355e-06, 'moe': 0.05326811224222183, 'ffn': 0.001180507242679596, 'scheduling': 0, 'promotion': 0, 'balance': 0, 'cpu_offload': 0.0, 'sum': 0.06968140367512383}
+------------------------------------------
+SUMMARY → energy=165.37829206075398, latency=0.06968140367512383
+[CSV] 已写入结果到 ./csv_2_27_pim_half/result_llama4_1024_256_pim_offload.csv

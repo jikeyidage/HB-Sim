@@ -98,6 +98,7 @@ class Request_Batch:
             ## 生成当前cluster的概率表，进行不放回抽样
             temp_act_table = self.request[request_id]["activation_table"].get_activated_prob(layer_id, kv_head_id, self.request[request_id]["n_cluster"])
             activated_clusters[request_id] = np.random.choice(self.request[request_id]["n_cluster"], self.request[request_id]["n_activated_clusters"], replace=False, p=temp_act_table)
+        self.activated_clusters = activated_clusters #让activated_clusters不为空字典
         return activated_clusters
 
 class System:
@@ -178,9 +179,9 @@ class System:
         self.ffn_model = self.transformer_block_build(moe_enable=False)
     
     def sim(self, max_iteration = None, dynamic_enable = False, scheduling_enable = False):
-        if self.offloading_ratio > 0:
-            self.scheduling_result = (len(self.request_batch.request), 99999, 0)
-            return
+        #if self.offloading_ratio > 0:
+            #self.scheduling_result = (len(self.request_batch.request), 99999, 0)
+            #return
 
         n_iteration = 0
         warmup_finish = 0 if self.warmup_iteration > 0 else 1
@@ -278,146 +279,143 @@ class System:
                     iteration_energy = 0
                     iteration_latency = 0
                     iteration_mem_energy = 0
-                    iteration_compute_energy = 0    
+                    iteration_compute_energy = 0
+                    # Infinigen-style：统计整轮的原始总时延和 CPU offload 时延
+                    iter_latency_raw = 0.0
+                    iter_cpu_latency = 0.0
+
                     for layer in self.moe_model:
-                        if layer.type == LayerType.SpAt_Score_Context or layer.type == LayerType.SpAt_Similarity:
-                            if self.device == DeviceType.GPU and warmup_finish == 1:
-                                energy, latency, mem_energy, compute_energy = self.GPU.execute(layer,self.request_batch)
-                            else: # self.device == DeviceType.PIM
-                                energy, latency, mem_energy, compute_energy = self.PIM.execute(layer,self.request_batch, self.pim_profile_table, self.hbf_track_table, self.GPU)
-                            if warmup_finish == 1:
-                                self.energy_stats[layer.name] += energy * self.n_block / 2
-                                self.latency_stats[layer.name] += latency * self.n_block / 2
-                                self.energy_stats["mem_energy"] += mem_energy * self.n_block / 2
-                                self.energy_stats["compute_energy"] += compute_energy * self.n_block / 2
-                                self.energy_stats["sum"] += energy * self.n_block / 2
-                                self.latency_stats["sum"] += latency * self.n_block / 2
-                                iteration_mem_energy += mem_energy * self.n_block / 2 
-                                iteration_compute_energy += compute_energy * self.n_block / 2
-                                iteration_energy += energy * self.n_block / 2
-                                iteration_latency += latency * self.n_block / 2
-                        else: # self.device == DeviceType.PIM
-                            if warmup_finish == 1:
-                                energy, latency, mem_energy, compute_energy = self.GPU.execute(layer,self.request_batch)
-                                self.energy_stats[layer.name] += energy * self.n_block / 2
-                                self.latency_stats[layer.name] += latency * self.n_block / 2
-                                self.energy_stats["mem_energy"] += mem_energy * self.n_block / 2
-                                self.energy_stats["compute_energy"] += compute_energy * self.n_block / 2
-                                self.energy_stats["sum"] += energy * self.n_block / 2
-                                self.latency_stats["sum"] += latency * self.n_block / 2
-                                iteration_mem_energy += mem_energy * self.n_block / 2 
-                                iteration_compute_energy += compute_energy * self.n_block / 2
-                                iteration_energy += energy * self.n_block / 2
-                                iteration_latency += latency * self.n_block / 2
-                        #     else: # self.device == DeviceType.PIM
-                        #         energy, latency, mem_energy, compute_energy = self.PIM.execute(layer,self.request_batch, self.pim_profile_table, self.hbf_track_table, self.GPU)
-                        #         if warmup_finish == 1:
-                        #             self.energy_stats["pim_spat_score_context"] += energy * self.n_block / 2
-                        #             self.latency_stats["pim_spat_score_context"] += latency * self.n_block / 2
-                        #             self.energy_stats["mem_energy"] += mem_energy * self.n_block / 2
-                        #             self.energy_stats["compute_energy"] += compute_energy * self.n_block / 2
-                        #             iteration_mem_energy += mem_energy * self.n_block / 2
-                        #             iteration_energy += energy * self.n_block / 2
-                        #             iteration_latency += latency * self.n_block / 2
-                        #             iteration_compute_energy += compute_energy * self.n_block / 2
-                        # elif layer.type == LayerType.FC: # FC layer, comm, softmax, similarity
-                        #     if warmup_finish == 1:
-                        #         energy, latency, mem_energy, compute_energy = self.GPU.execute(layer)
-                        #         self.energy_stats["fc"] += energy * self.n_block / 2
-                        #         self.latency_stats["fc"] += latency * self.n_block / 2
-                        #         self.energy_stats["mem_energy"] += mem_energy * self.n_block / 2
-                        #         self.energy_stats["compute_energy"] += compute_energy * self.n_block / 2
-                        #         iteration_mem_energy += mem_energy * self.n_block / 2
-                        #         iteration_compute_energy += compute_energy * self.n_block / 2
-                        #         iteration_energy += energy * self.n_block / 2
-                        #         iteration_latency += latency * self.n_block / 2
-                        # elif layer.type in [LayerType.SpAt_Similarity,LayerType.SpAt_Softmax]:
-                        #     if warmup_finish == 1:
-                        #         energy, latency, mem_energy, compute_energy = self.GPU.execute(layer)
-                        #         self.energy_stats["gpu_spat_others"] += energy * self.n_block / 2
-                        #         self.latency_stats["gpu_spat_others"] += latency * self.n_block / 2
-                        #         self.energy_stats["mem_energy"] += mem_energy * self.n_block / 2
-                        #         self.energy_stats["compute_energy"] += compute_energy * self.n_block / 2
-                        #         iteration_mem_energy += mem_energy * self.n_block / 2
-                        #         iteration_compute_energy += compute_energy * self.n_block / 2
-                        #         iteration_energy += energy * self.n_block / 2
-                        #         iteration_latency += latency * self.n_block / 2
-                        # elif layer.type in [LayerType.ALL_GATHER, LayerType.ALL_REDUCE]:
-                        #     if warmup_finish == 1:
-                        #         energy, latency, mem_energy, compute_energy = self.GPU.execute(layer)
-                        #         self.energy_stats["comm"] += energy * self.n_block / 2
-                        #         self.latency_stats["comm"] += latency * self.n_block / 2
-                        #         self.energy_stats["mem_energy"] += mem_energy * self.n_block / 2
-                        #         self.energy_stats["compute_energy"] += compute_energy * self.n_block / 2
-                        #         iteration_mem_energy += mem_energy * self.n_block / 2
-                        #         iteration_compute_energy += compute_energy * self.n_block / 2
-                        #         iteration_energy += energy * self.n_block / 2
-                        #         iteration_latency += latency * self.n_block / 2
+                        # 决定这一层在 GPU 还是 PIM 上执行
+                        if layer.type in [LayerType.SpAt_Score_Context, LayerType.SpAt_Similarity] and self.device != DeviceType.GPU:
+                            energy, latency, mem_energy, compute_energy, cpu_latency = self.PIM.execute(
+                                layer, self.request_batch, self.pim_profile_table, self.hbf_track_table, self.GPU
+                            )
+                        else:
+                            energy, latency, mem_energy, compute_energy, cpu_latency = self.GPU.execute(
+                                layer, self.request_batch
+                            )
+                            #print("cpu_latency: ", cpu_latency)
+                        if warmup_finish == 1:
+                            scale = self.n_block / 2
+                            self.energy_stats[layer.name] += energy * scale
+                            self.latency_stats[layer.name] += latency * scale
+                            self.energy_stats["mem_energy"] += mem_energy * scale
+                            self.energy_stats["compute_energy"] += compute_energy * scale
+                            iteration_mem_energy += mem_energy * scale
+                            iteration_compute_energy += compute_energy * scale
+                            iteration_energy += energy * scale
+
+                            # 整轮原始时延 + CPU offload 时延
+                            iter_latency_raw += latency * scale
+                            iter_cpu_latency += cpu_latency * scale
+
                     for layer in self.ffn_model:
-                        if layer.type == LayerType.SpAt_Score_Context or layer.type == LayerType.SpAt_Similarity:
-                            if self.device == DeviceType.GPU:
-                                energy, latency, mem_energy, compute_energy = self.GPU.execute(layer,self.request_batch)
-                            else: # self.device == DeviceType.PIM
-                                energy, latency, mem_energy, compute_energy = self.PIM.execute(layer,self.request_batch, self.pim_profile_table, self.hbf_track_table, self.GPU)
-                            if warmup_finish == 1:
-                                self.energy_stats[layer.name] += energy * self.n_block / 2
-                                self.latency_stats[layer.name] += latency * self.n_block / 2
-                                self.energy_stats["mem_energy"] += mem_energy * self.n_block / 2
-                                self.energy_stats["compute_energy"] += compute_energy * self.n_block / 2
-                                self.energy_stats["sum"] += energy * self.n_block / 2
-                                self.latency_stats["sum"] += latency * self.n_block / 2
-                                iteration_mem_energy += mem_energy * self.n_block / 2 
-                                iteration_compute_energy += compute_energy * self.n_block / 2
-                                iteration_energy += energy * self.n_block / 2
-                                iteration_latency += latency * self.n_block / 2
-                        else: # self.device == DeviceType.PIM
-                            if warmup_finish == 1:
-                                energy, latency, mem_energy, compute_energy = self.GPU.execute(layer,self.request_batch)
-                                self.energy_stats[layer.name] += energy * self.n_block / 2
-                                self.latency_stats[layer.name] += latency * self.n_block / 2
-                                self.energy_stats["mem_energy"] += mem_energy * self.n_block / 2
-                                self.energy_stats["compute_energy"] += compute_energy * self.n_block / 2
-                                self.energy_stats["sum"] += energy * self.n_block / 2
-                                self.latency_stats["sum"] += latency * self.n_block / 2
-                                iteration_mem_energy += mem_energy * self.n_block / 2 
-                                iteration_compute_energy += compute_energy * self.n_block / 2
-                                iteration_energy += energy * self.n_block / 2
-                                iteration_latency += latency * self.n_block / 2
+                        if layer.type in [LayerType.SpAt_Score_Context, LayerType.SpAt_Similarity] and self.device != DeviceType.GPU:
+                            energy, latency, mem_energy, compute_energy, cpu_latency = self.PIM.execute(
+                                layer, self.request_batch, self.pim_profile_table, self.hbf_track_table, self.GPU
+                            )
+                        else:
+                            energy, latency, mem_energy, compute_energy, cpu_latency = self.GPU.execute(
+                                layer, self.request_batch
+                            )
+                            #print("cpu_latency: ", cpu_latency)
+
+                        if warmup_finish == 1:
+                            scale = self.n_block / 2
+                            self.energy_stats[layer.name] += energy * scale
+                            self.latency_stats[layer.name] += latency * scale
+                            self.energy_stats["mem_energy"] += mem_energy * scale
+                            self.energy_stats["compute_energy"] += compute_energy * scale
+                            iteration_mem_energy += mem_energy * scale
+                            iteration_compute_energy += compute_energy * scale
+                            iteration_energy += energy * scale
+
+                            iter_latency_raw += latency * scale
+                            iter_cpu_latency += cpu_latency * scale
+
+                    # 一轮结束后，再应用 Infinigen-style prefetch：max(total_latency - CPU_latency, CPU_latency)
+                    if self.GPU.prefetch_ideal and self.offloading_ratio > 0:
+                        #print("iter_latency_raw: ", iter_latency_raw)
+                        #print("iter_cpu_latency: ", iter_cpu_latency)
+                        iteration_latency = max(iter_latency_raw - iter_cpu_latency, iter_cpu_latency)
+                        #print("iteration_latency: ", iteration_latency)
+                    else:
+                        iteration_latency = iter_latency_raw
+
+                    if warmup_finish == 1:
+                        # 统计整轮总时延、CPU offload 时延和总能耗
+                        self.latency_stats["sum"] += iteration_latency
+                        self.latency_stats["cpu_offload"] += iter_cpu_latency
+                        self.energy_stats["sum"] += iteration_energy
+
                 else: # qwen-3
                     iteration_energy = 0
                     iteration_latency = 0
                     iteration_mem_energy = 0
-                    iteration_compute_energy = 0   
+                    iteration_compute_energy = 0
+                    iter_latency_raw = 0.0
+                    iter_cpu_latency = 0.0
+
                     for layer in self.moe_model:
-                        if layer.type == LayerType.SpAt_Score_Context or layer.type == LayerType.SpAt_Similarity:
-                            if self.device == DeviceType.GPU:
-                                energy, latency, mem_energy, compute_energy = self.GPU.execute(layer,self.request_batch)
-                            else: # self.device == DeviceType.PIM
-                                energy, latency, mem_energy, compute_energy = self.PIM.execute(layer,self.request_batch, self.pim_profile_table, self.hbf_track_table, self.GPU)
-                            if warmup_finish == 1:
-                                self.energy_stats[layer.name] += energy * self.n_block / 2
-                                self.latency_stats[layer.name] += latency * self.n_block / 2
-                                self.energy_stats["mem_energy"] += mem_energy * self.n_block / 2
-                                self.energy_stats["compute_energy"] += compute_energy * self.n_block / 2
-                                self.energy_stats["sum"] += energy * self.n_block / 2
-                                self.latency_stats["sum"] += latency * self.n_block / 2
-                                iteration_mem_energy += mem_energy * self.n_block / 2 
-                                iteration_compute_energy += compute_energy * self.n_block / 2
-                                iteration_energy += energy * self.n_block / 2
-                                iteration_latency += latency * self.n_block / 2
-                        else: # self.device == DeviceType.GPU
-                            energy, latency, mem_energy, compute_energy = self.GPU.execute(layer,self.request_batch)
-                            if warmup_finish == 1:
-                                self.energy_stats[layer.name] += energy * self.n_block / 2
-                                self.latency_stats[layer.name] += latency * self.n_block / 2
-                                self.energy_stats["mem_energy"] += mem_energy * self.n_block / 2
-                                self.energy_stats["compute_energy"] += compute_energy * self.n_block / 2
-                                self.energy_stats["sum"] += energy * self.n_block / 2
-                                self.latency_stats["sum"] += latency * self.n_block / 2
-                                iteration_mem_energy += mem_energy * self.n_block / 2 
-                                iteration_compute_energy += compute_energy * self.n_block / 2
-                                iteration_energy += energy * self.n_block / 2
-                                iteration_latency += latency * self.n_block / 2
+                        if layer.type in [LayerType.SpAt_Score_Context, LayerType.SpAt_Similarity] and self.device != DeviceType.GPU:
+                            energy, latency, mem_energy, compute_energy, cpu_latency = self.PIM.execute(
+                                layer, self.request_batch, self.pim_profile_table, self.hbf_track_table, self.GPU
+                            )
+                        else:
+                            energy, latency, mem_energy, compute_energy, cpu_latency = self.GPU.execute(
+                                layer, self.request_batch
+                            )
+                            #print("cpu_latency: ", cpu_latency)
+                        if warmup_finish == 1:
+                            scale = self.n_block / 2
+                            self.energy_stats[layer.name] += energy * scale
+                            self.latency_stats[layer.name] += latency * scale
+                            self.energy_stats["mem_energy"] += mem_energy * scale
+                            self.energy_stats["compute_energy"] += compute_energy * scale
+                            iteration_mem_energy += mem_energy * scale
+                            iteration_compute_energy += compute_energy * scale
+                            iteration_energy += energy * scale
+
+                            iter_latency_raw += latency * scale
+                            iter_cpu_latency += cpu_latency * scale
+
+                    for layer in self.ffn_model:
+                        if layer.type in [LayerType.SpAt_Score_Context, LayerType.SpAt_Similarity] and self.device != DeviceType.GPU:
+                            energy, latency, mem_energy, compute_energy, cpu_latency = self.PIM.execute(
+                                layer, self.request_batch, self.pim_profile_table, self.hbf_track_table, self.GPU
+                            )
+                        else:
+                            energy, latency, mem_energy, compute_energy, cpu_latency = self.GPU.execute(
+                                layer, self.request_batch
+                            )
+                            #print("cpu_latency: ", cpu_latency)
+                        if warmup_finish == 1:
+                            scale = self.n_block / 2
+                            self.energy_stats[layer.name] += energy * scale
+                            self.latency_stats[layer.name] += latency * scale
+                            self.energy_stats["mem_energy"] += mem_energy * scale
+                            self.energy_stats["compute_energy"] += compute_energy * scale
+                            iteration_mem_energy += mem_energy * scale
+                            iteration_compute_energy += compute_energy * scale
+                            iteration_energy += energy * scale
+
+                            iter_latency_raw += latency * scale
+                            iter_cpu_latency += cpu_latency * scale
+
+                    if self.GPU.prefetch_ideal and self.offloading_ratio > 0:
+                        #print("iter_latency_raw: ", iter_latency_raw)
+                        #print("iter_cpu_latency: ", iter_cpu_latency)
+                        iteration_latency = max(iter_latency_raw - iter_cpu_latency, iter_cpu_latency)
+                        #print("iteration_latency: ", iteration_latency)
+                    else:
+                        #print("iter_latency_raw: ", iter_latency_raw)
+                        iteration_latency = iter_latency_raw
+
+                    if warmup_finish == 1:
+                        # 统计整轮总时延、CPU offload 时延和总能耗
+                        self.latency_stats["sum"] += iteration_latency
+                        self.latency_stats["cpu_offload"] += iter_cpu_latency
+                        self.energy_stats["sum"] += iteration_energy
 
             n_iteration += 1
             print(f"iteration {n_iteration}, iteration_energy: {iteration_energy}, iteration_mem_energy: {iteration_mem_energy}, iteration_latency: {iteration_latency}")
@@ -426,7 +424,7 @@ class System:
                 throughput = request_count / iteration_latency if iteration_latency > 0 else 0
                 self.scheduling_result = (request_count, iteration_latency, throughput)
                 print(f"[Scheduling Result] request_count: {request_count}, iteration_latency: {iteration_latency}, throughput: {throughput}")
-                return request_count, iteration_latency, throughput
+                #return request_count, iteration_latency, throughput
                 
             self.request_batch.update()
             if self.device != DeviceType.GPU and n_iteration % self.scheduling_interval == 0:
